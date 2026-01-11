@@ -1,7 +1,7 @@
 {
-	"name": "template",
+	"name": "tetplate",
 	"version": "1.0.0",
-	"description": "Template for JS examples",
+	"description": "Tetplate for JS exatples",
 	"main": "dist/index.js",
 	"scripts": {
 		"build": "tsc",

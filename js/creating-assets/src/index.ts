@@ -1,14 +1,14 @@
-import { create, mplCore } from "@metaplex-foundation/mpl-core";
-import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
-import { irysUploader } from "@metaplex-foundation/umi-uploader-irys";
-import { createGenericFile, generateSigner, keypairIdentity, sol } from "@metaplex-foundation/umi";
+import { create, tplCore } from "@trezoaplex-foundation/tpl-core";
+import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
+import { irysUploader } from "@trezoaplex-foundation/umi-uploader-irys";
+import { createGenericFile, generateSigner, keypairIdentity, sol } from "@trezoaplex-foundation/umi";
 import fs from 'fs';
 
 async function main() {
     // Create Umi instance
-    const umi = createUmi('https://api.devnet.solana.com')
+    const umi = createUmi('https://api.devnet.trezoa.com')
         .use(irysUploader())
-        .use(mplCore());
+        .use(tplCore());
 
     const keypair = generateSigner(umi);
     umi.use(keypairIdentity(keypair));
@@ -39,7 +39,7 @@ async function main() {
                 }
             ]
         },
-        description: "A set of test NFTs for the Solana blockchain",
+        description: "A set of test NFTs for the Trezoa blockchain",
         seller_fee_basis_points: 500,
         attributes: [
             {
