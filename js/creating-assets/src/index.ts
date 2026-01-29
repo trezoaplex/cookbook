@@ -1,7 +1,7 @@
 import { create, tplCore } from "@trezoaplex-foundation/tpl-core";
 import { createUmi } from "@trezoaplex-foundation/umi-bundle-defaults";
 import { irysUploader } from "@trezoaplex-foundation/umi-uploader-irys";
-import { createGenericFile, generateSigner, keypairIdentity, sol } from "@trezoaplex-foundation/umi";
+import { createGenericFile, generateSigner, keypairIdentity, trz } from "@trezoaplex-foundation/umi";
 import fs from 'fs';
 
 async function main() {
@@ -12,7 +12,7 @@ async function main() {
 
     const keypair = generateSigner(umi);
     umi.use(keypairIdentity(keypair));
-    await umi.rpc.airdrop(keypair.publicKey, sol(1));
+    await umi.rpc.airdrop(keypair.publicKey, trz(1));
 
     // Load the image to a GenericFile
     const imageFile = createGenericFile(fs.readFileSync('test.png'), 'test.png', { contentType: 'image/png' });
@@ -56,7 +56,7 @@ async function main() {
         uri,
     }).sendAndConfirm(umi);
 
-    console.log(`https://core.metaplex.com/explorer/${asset.publicKey.toString()}?env=devnet`);
+    console.log(`https://core.trezoaplex.com/explorer/${asset.publicKey.toString()}?env=devnet`);
 }
 
 main().then(() => {
